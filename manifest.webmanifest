@@ -1,0 +1,30 @@
+{
+ "name": "FAR Subway Challenge – 100 New MCQs",
+ "short_name": "FAR Subway",
+ "description": "100 short, hard FAR practice questions. Works offline once installed.",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#ECECEC",
+ "theme_color": "#113A4F",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'none'; object-src 'none'">
+<meta name="theme-color" content="#113A4F">
+<title>Install guide · FAR Subway Challenge</title>
+<style>
+:root { --navy:#113A4F; --orange:#C44600; --bg:#ECECEC; --card:#fff; --text:#141c22; --muted:#56626b; --line:#dde2e6; --ok:#D3F4E8; --okc:#195C4A; --bad:#FEF3D2; --badc:#8a4b00; --pill:#EAF3FA; }
+@media (prefers-color-scheme: dark) { :root { --navy:#0b2533; --bg:#0c151b; --card:#15222a; --text:#e5edf2; --muted:#9aabb6; --line:#2a3b46; --ok:#0f3a2d; --okc:#86e0bd; --bad:#3a2b0b; --badc:#ffcc6e; --pill:#1a2f3e; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; -webkit-text-size-adjust:100%; }
+header { background:var(--navy); color:#fff; padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 14px; border-bottom:2px solid var(--orange); }
+header h1 { margin:0; font-size:21px; line-height:1.25; }
+header p { margin:4px 0 0; color:#c4d5de; font-size:14px; }
+main { max-width:760px; margin:0 auto; padding:14px 12px calc(env(safe-area-inset-bottom,0px) + 32px); }
+section { background:var(--card); border-radius:10px; border-left:5px solid var(--orange); padding:14px 16px 16px; margin:0 0 12px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+section.note { border-left-color:#2f7fc1; }
+section.test { border-left-color:#2f9e78; }
+h2 { margin:0 0 8px; font-size:19px; line-height:1.3; }
+h2 .n { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; background:var(--navy); color:#fff; font-size:15px; margin-right:8px; vertical-align:2px; }
+h3 { margin:14px 0 6px; font-size:16px; }
+ol, ul { padding-left:22px; margin:6px 0 10px; }
+li { margin:6px 0; }
+code, .path { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:14px; background:var(--pill); border-radius:5px; padding:1px 5px; word-break:break-all; }
+.box { border-radius:10px; padding:10px 12px; margin:10px 0; font-size:15px; }
+.box.ok { background:var(--ok); }
+.box.warn { background:var(--bad); }
+.box b { display:block; margin-bottom:2px; }
+.btnlike { display:inline-block; border:1px solid var(--line); border-radius:7px; padding:0 6px; font-weight:600; white-space:nowrap; }
+table { border-collapse:collapse; width:100%; font-size:14.5px; margin:8px 0; }
+td, th { border-top:1px solid var(--line); padding:7px 6px; text-align:left; vertical-align:top; }
+th { color:var(--muted); font-weight:600; }
+.toc a { color:inherit; }
+.toc li { margin:3px 0; }
+.muted { color:var(--muted); font-size:14px; }
+a { color:#1f6fb2; }
+@media (prefers-color-scheme: dark) { a { color:#7cc0f2; } }
+.back { display:inline-block; margin:6px 0 0; color:#fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Install FAR Subway Challenge on your iPhone</h1>
+  <p>About 15 minutes, once. Free. After that it works with no signal.</p>
+  <a class="back" href="./">← Back to the app</a>
+</header>
+<main>
+
+<section class="note">
+  <h2>What you'll end up with</h2>
+  <p>An app icon on your iPhone's Home Screen that opens all 100 questions full-screen. It works in Airplane Mode or on the subway. It remembers every answer, bookmark and setting, even after you close it or restart the phone.</p>
+  <div class="box warn"><b>Why you can't just open the file on your phone</b>An iPhone only installs offline web apps from a secure web address (one that starts with <code>https://</code>). An HTML file opened from the Files app can't be installed, and its saved progress isn't reliable. So you put the files online once, for free, and then install from that address.</div>
+  <p class="muted">You'll need a free GitHub account just to host the files (no payment, no credit card). The app itself needs no account and sends nothing anywhere.</p>
+  <ol class="toc">
+    <li><a href="#s1">Download the files</a></li>
+    <li><a href="#s2">Put the app online (free hosting)</a></li>
+    <li><a href="#s3">Open it in Safari on your iPhone</a></li>
+    <li><a href="#s4">Add it to your Home Screen</a></li>
+    <li><a href="#s5">Make sure all 100 questions work offline</a> (including the Airplane Mode test)</li>
+    <li><a href="#s6">Check that your progress survives closing the app</a></li>
+    <li><a href="#s7">Back up and restore your progress</a></li>
+  </ol>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>Download the files</h2>
+  <p>Easiest on a computer (Mac or PC):</p>
+  <ol>
+    <li>Download <code>FAR-Subway-Challenge-app.zip</code>.</li>
+    <li>Double-click it to unzip. You get a folder named <code>far-subway</code>.</li>
+    <li>Open the folder. It should contain exactly these items:
+      <table>
+        <tr><th>Item</th><th>What it is</th></tr>
+        <tr><td><code>index.html</code></td><td>The app, with all 100 questions built in</td></tr>
+        <tr><td><code>sw.js</code></td><td>The offline helper (service worker)</td></tr>
+        <tr><td><code>manifest.webmanifest</code></td><td>App name and icon settings</td></tr>
+        <tr><td><code>guide.html</code></td><td>This guide (also works offline)</td></tr>
+        <tr><td><code>icons</code> folder</td><td>5 app icons (PNG)</td></tr>
+      </table>
+    </li>
+  </ol>
+  <p class="muted">The separate file <code>question_bank_subway100.json</code> is a plain copy of the questions for your records. You don't upload it.</p>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Put the app online (free hosting)</h2>
+  <h3>Option A — GitHub Pages (recommended: free and stays online)</h3>
+  <ol>
+    <li>On your computer, go to <code>github.com</code> and tap <span class="btnlike">Sign up</span>. Enter an email, a password and a username, then verify your email. Your username becomes part of the app's address, so pick one you like.</li>
+    <li>Once signed in, click <span class="btnlike">+</span> (top right) → <span class="btnlike">New repository</span>.</li>
+    <li>Repository name: <code>far-subway</code>. Choose <b>Public</b> (free GitHub Pages needs a public repository). Leave everything else unchanged and click <span class="btnlike">Create repository</span>.</li>
+    <li>On the new, empty repository page, click the link <span class="btnlike">uploading an existing file</span>. You can also use <span class="btnlike">Add file</span> → <span class="btnlike">Upload files</span>.</li>
+    <li>Open your unzipped <code>far-subway</code> folder. Select <b>everything inside it</b> (<code>index.html</code>, <code>sw.js</code>, <code>manifest.webmanifest</code>, <code>guide.html</code> and the <code>icons</code> folder) and drag it into the browser window.
+      <div class="box warn"><b>Upload what's inside the folder, not the folder itself.</b><code>index.html</code> must sit at the top level of the repository. If <code>far-subway/index.html</code> appears inside another folder, the address won't work.</div></li>
+    <li>Wait until every file shows in the list (the <code>icons</code> folder should show 5 files), scroll down and click <span class="btnlike">Commit changes</span>.</li>
+    <li>Click the <span class="btnlike">Settings</span> tab of the repository, then <span class="btnlike">Pages</span> in the left sidebar.</li>
+    <li>Under <b>Build and deployment</b>: set <b>Source</b> to <b>Deploy from a branch</b>. Set <b>Branch</b> to <b>main</b> and the folder to <b>/ (root)</b>, then click <span class="btnlike">Save</span>.</li>
+    <li>Wait 1–2 minutes and refresh the page. When it says <b>"Your site is live at …"</b>, that's your app's address. It looks like <code>https://YOUR-USERNAME.github.io/far-subway/</code>.</li>
+    <li>Click the address once to check: you should see the FAR Subway Challenge home screen.</li>
+  </ol>
+
+  <h3>Option B — Netlify Drop (quickest, but claim it right away)</h3>
+  <ol>
+    <li>On a computer, go to <code>app.netlify.com/drop</code>.</li>
+    <li>Drag the whole unzipped <code>far-subway</code> folder onto the drop area. In a few seconds you get an address ending in <code>.netlify.app</code>.</li>
+    <li>A site dropped without an account is only temporary: it's password-protected until you claim it. So <b>sign up or log in (free) and claim the site immediately</b>, and make sure the project is public. Then open its <code>.netlify.app</code> address to confirm the app's home screen appears.</li>
+  </ol>
+  <p class="muted">Either option is free. GitHub Pages is the most predictable long term. Keep the hosted site online: you'll need it if you ever reinstall the app or want to receive updates.</p>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Open it in Safari on your iPhone</h2>
+  <ol>
+    <li>Get the address onto your iPhone. The easiest way is to email or message it to yourself, then tap it. Or type it into Safari's address bar.</li>
+    <li>Make sure it opens in <b>Safari</b>. If a link opens in another app, copy it and paste it into Safari.</li>
+    <li>You should see the FAR Subway Challenge home screen. A blue card may suggest installing it: that's the next step.</li>
+  </ol>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>Add it to your Home Screen</h2>
+  <h3>iOS 26</h3>
+  <ol>
+    <li>Tap the <span class="btnlike">•••</span> (More) button next to the address bar, then tap <span class="btnlike">Share</span>. If your Safari tabs are set to Bottom or Top layout, tap the <span class="btnlike">Share</span> button directly.</li>
+    <li>Scroll down the list and tap <span class="btnlike">Add to Home Screen</span>. If it isn't listed, tap <span class="btnlike">Edit Actions</span> at the bottom and add it.</li>
+    <li>Make sure <b>Open as Web App</b> is <b>on</b>. You can keep the name "FAR Subway".</li>
+    <li>Tap <span class="btnlike">Add</span>. The icon (navy tile, "FAR", orange line) appears on your Home Screen.</li>
+  </ol>
+  <h3>iOS 17 or 18</h3>
+  <ol>
+    <li>Tap <span class="btnlike">Share</span> (the square with an arrow) at the bottom of Safari.</li>
+    <li>Scroll down, tap <span class="btnlike">Add to Home Screen</span>, then <span class="btnlike">Add</span>.</li>
+  </ol>
+  <div class="box ok"><b>From now on, always study from the Home Screen icon.</b>Safari and the Home Screen app keep separate progress. Answers given in a Safari tab don't appear in the app.</div>
+</section>
+
+<section id="s5" class="test">
+  <h2><span class="n">5</span>Make sure all 100 questions work offline</h2>
+  <ol>
+    <li>While you still have Wi-Fi or cellular, open <b>FAR Subway</b> from the <b>Home Screen icon</b> (not from Safari).</li>
+    <li>Wait about 10 seconds. A "Ready to work offline" message may pop up at the bottom.</li>
+    <li>Tap <span class="btnlike">Settings &amp; backup</span> and look at <b>Offline status</b>:
+      <ul>
+        <li><b>Running as Home Screen app:</b> Yes</li>
+        <li><b>Offline app cache:</b> "9 files ready" (any number of files ready is fine)</li>
+        <li><b>Questions stored in the app:</b> 100 of 100</li>
+      </ul>
+      If the cache says "Not ready yet", close the app, reopen it while online, and wait a little longer.</li>
+  </ol>
+  <p>All 100 questions, answers and explanations are built into the app file itself. Once the offline cache is ready, every question works with no connection.</p>
+
+  <h3>The Airplane Mode test (do this once)</h3>
+  <ol>
+    <li>Close the app completely: swipe up from the bottom edge and pause to open the app switcher, then swipe FAR Subway up and away.</li>
+    <li>Open Control Center and turn on <b>Airplane Mode</b>. Also check that <b>Wi-Fi is off</b> (Airplane Mode can leave Wi-Fi on).</li>
+    <li>Tap the FAR Subway icon. The home screen should open normally, with your progress ring.</li>
+    <li>Tap <span class="btnlike">All 100</span>. Answer the first question and read the explanation.</li>
+    <li>Open the <span class="btnlike">⋮</span> menu → <b>Jump to a question in this set</b>, and open question 50 and then question 100. They should load instantly.</li>
+    <li>Go back Home. Tap <span class="btnlike">F6</span> under Chapters and answer one more.</li>
+    <li>Turn Airplane Mode off when you're done.</li>
+  </ol>
+  <div class="box warn"><b>If it doesn't open in Airplane Mode</b>Turn the network back on and open the app from the Home Screen icon. Wait 30 seconds, check that Offline status shows files ready, then repeat the test. If it still fails, delete the icon (long-press → Delete Bookmark) and add it again from Safari (step 4).</div>
+</section>
+
+<section id="s6" class="test">
+  <h2><span class="n">6</span>Check that your progress survives closing the app</h2>
+  <ol>
+    <li>In the app, answer 3 questions and bookmark one (tap the bookmark icon at the top).</li>
+    <li>Close the app completely from the app switcher, as in step 5. For an extra check, restart the iPhone.</li>
+    <li>Open FAR Subway from the Home Screen. It should reopen on the same question. The home screen should show 3 answered (more if you did the Airplane Mode test) and 1 bookmarked.</li>
+  </ol>
+  <p class="muted">Progress is saved automatically after every tap, on this iPhone only. Deleting the Home Screen icon also deletes the app's saved progress, and iOS can clear website data if the phone runs very low on storage. That's why step 7 matters.</p>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>Back up and restore your progress</h2>
+  <h3>Back up (do it weekly, and before deleting the app or changing phones)</h3>
+  <ol>
+    <li>In the app, tap <span class="btnlike">Settings &amp; backup</span> → <span class="btnlike">Export progress</span>.</li>
+    <li>In the share sheet, tap <span class="btnlike">Save to Files</span>. Choose <b>iCloud Drive</b> (safest) or <b>On My iPhone</b>, then tap <span class="btnlike">Save</span>. The file is named like <code>far-subway-progress-2026-12-03.json</code>.</li>
+    <li>No share sheet? Use <span class="btnlike">Copy backup as text</span> and paste it into a note or an email to yourself.</li>
+  </ol>
+  <h3>Restore</h3>
+  <ol>
+    <li>Tap <span class="btnlike">Settings &amp; backup</span> → <span class="btnlike">Import progress</span> → <span class="btnlike">Choose backup file</span>, and pick the <code>.json</code> file in Files. Or paste the backup text and tap <span class="btnlike">Use pasted text</span>.</li>
+    <li>Choose <b>Merge</b>, which keeps the newest answer for each question, or <b>Replace</b>, which uses the backup only.</li>
+  </ol>
+  <p class="muted">To move progress from Safari to the Home Screen app (or to a new iPhone), export it in one place and import it in the other.</p>
+</section>
+
+<section class="note">
+  <h2>Updating the app later</h2>
+  <p>If you get new versions of the files, upload them the same way: repository → <span class="btnlike">Add file</span> → <span class="btnlike">Upload files</span>, using the same file names, then <span class="btnlike">Commit changes</span>. Next time you open the app while online, it downloads the new version in the background, and a banner says "An updated version was installed". Tap <span class="btnlike">Reload</span>. Your progress is kept.</p>
+</section>
+
+<section class="note">
+  <h2>Troubleshooting</h2>
+  <table>
+    <tr><th>Problem</th><th>Fix</th></tr>
+    <tr><td>GitHub address shows "404"</td><td>Wait 2 minutes and refresh. Check that Settings → Pages shows branch <b>main</b> and folder <b>/ (root)</b>. Check that <code>index.html</code> is at the top level of the repository.</td></tr>
+    <tr><td>The icon opens in a Safari tab</td><td>Delete the icon and add it again from Safari with <b>Open as Web App</b> on (iOS 26).</td></tr>
+    <tr><td>"Offline app cache: Not ready"</td><td>Open the app from the icon while online and wait. Make sure <code>sw.js</code> was uploaded next to <code>index.html</code>.</td></tr>
+    <tr><td>My progress disappeared</td><td>Check whether you opened Safari instead of the Home Screen app: they keep separate progress. Otherwise, restore your latest backup (step 7).</td></tr>
+    <tr><td>"Add to Home Screen" is missing</td><td>In the share sheet, scroll down and tap <b>Edit Actions</b> to add it.</td></tr>
+    <tr><td>Persistent storage says "Not granted"</td><td>That's normal on iPhone; your progress is still saved. Keep exporting backups.</td></tr>
+  </table>
+</section>
+
+<section class="note">
+  <h2>Privacy</h2>
+  <p>No accounts, no ads, no tracking. After it's installed, the app makes no network requests except checking its own address for updates when you're online. Your answers stay on your iPhone unless you export them.</p>
+  <p class="muted">Personal study tool. Not affiliated with or endorsed by the AICPA or any review provider.</p>
+</section>
+</main>
+</body>
+</html>
